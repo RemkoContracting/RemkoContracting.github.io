@@ -50,6 +50,12 @@ header {
 .site-logo {
     width: 80vw;
     max-width: 400px;
+    height: auto;
+}
+
+/* Keep aspect ratio now that images carry width/height attributes */
+main img {
+    height: auto;
 }
 
 /* Utility */
