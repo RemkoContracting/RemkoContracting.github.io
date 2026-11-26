@@ -49,6 +49,9 @@
     }
     </script>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&display=swap">
     <link rel="stylesheet" href="style.css">
     <link rel="canonical" href="https://remkowelding.ca/">
     <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
@@ -140,19 +143,18 @@
 
     <section class="contact">
     <h2>Contact</h2>
-        <p>
-            Call or email today to discuss your welding needs.<br>
+        <p>Call or email today to discuss your welding needs. Available for on-site service.</p>
 
-            <strong>Phone:</strong>
-            <a href="tel:+15874471230">(587) 447-1230</a><br>
-
-            <strong>Email:</strong>
-            <a href="mailto:remkoweldingltd@gmail.com">
-                remkoweldingltd@gmail.com
-            </a><br>
-            
-            Available for on-site service
-        </p>
+        <div class="contact-buttons">
+            <a class="btn btn-primary" href="tel:+15874471230">
+                <span class="btn-label">Call</span>
+                <span class="btn-detail">(587) 447-1230</span>
+            </a>
+            <a class="btn btn-secondary" href="mailto:remkoweldingltd@gmail.com">
+                <span class="btn-label">Email</span>
+                <span class="btn-detail">remkoweldingltd@gmail.com</span>
+            </a>
+        </div>
     </section>
 
     <section class="connect">
@@ -175,9 +177,15 @@
     <p>
         Remko Welding Ltd.<br>
         Mobile Welding & Fabrication &middot; Fort Saskatchewan & Edmonton Area<br>
-        Phone: (587) 447-1230
+        Phone: <a href="tel:+15874471230">(587) 447-1230</a>
     </p>
+    <p class="copyright">&copy; 2026 Remko Welding Ltd.</p>
 </footer>
+
+<a class="mobile-call" href="tel:+15874471230" aria-label="Call Remko Welding at (587) 447-1230">
+    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+    Call (587) 447-1230
+</a>
 
 </body>
 </html>
