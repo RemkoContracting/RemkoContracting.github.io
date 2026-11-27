@@ -64,10 +64,17 @@
     }
     </script>
 
+    <!-- Start the header images downloading right away (they're the first thing people see) -->
+    <link rel="preload" as="image" href="img/logo_background-768.webp" media="(max-width: 767px)" fetchpriority="high">
+    <link rel="preload" as="image" href="img/logo_background.webp" media="(min-width: 768px)" fetchpriority="high">
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Heading font loads without holding up the first paint -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&display=swap">
-    <link rel="stylesheet" href="style.css">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&display=swap"></noscript>
     <link rel="canonical" href="https://remkowelding.ca/">
     <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
     <link rel="shortcut icon" href="/favicon.ico" />
@@ -79,9 +86,12 @@
 <header>
     <img
         src="img/3d_logo_transparent2.webp"
+        srcset="img/3d_logo_transparent2-640.webp 640w, img/3d_logo_transparent2.webp 1024w"
+        sizes="(min-width: 768px) 600px, min(80vw, 400px)"
         alt="Remko Welding Ltd."
         class="site-logo"
         width="1024" height="410"
+        fetchpriority="high"
     >
 
     <div class="header-text">

@@ -20,10 +20,15 @@
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
 
+    <link rel="preload" as="image" href="img/logo_background-768.webp" media="(max-width: 767px)" fetchpriority="high">
+    <link rel="preload" as="image" href="img/logo_background.webp" media="(min-width: 768px)" fetchpriority="high">
+
+    <link rel="stylesheet" href="style.css">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&display=swap">
-    <link rel="stylesheet" href="style.css">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&display=swap"></noscript>
     <link rel="canonical" href="https://remkowelding.ca/work.html">
     <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
     <link rel="shortcut icon" href="/favicon.ico" />
@@ -35,8 +40,9 @@
 <header class="page-header">
     <a href="./" class="home-link">
         <img
-            src="img/3d_logo_transparent2.webp"
+            src="img/3d_logo_transparent2-640.webp"
             alt="Remko Welding Ltd. home"
+            fetchpriority="high"
             class="site-logo site-logo-small"
             width="1024" height="410"
         >
