@@ -216,6 +216,18 @@ h2::after {
     border-radius: 4px;
 }
 
+/* Square crop for the home page service photo */
+.services .service-images img {
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+}
+
+/* One photo, sized like the photo in the credentials section */
+.services .service-image-single img {
+    width: 100%;
+    max-width: 500px;
+}
+
 /* Lists */
 .services ul,
 .why ul {
@@ -298,6 +310,184 @@ footer .copyright {
     color: #8A8AA3;
 }
 
+/* ===== Our Work page ===== */
+.page-header {
+    padding: 1.5rem 1rem 2rem;
+}
+
+.home-link {
+    display: inline-block;
+}
+
+.site-logo-small {
+    width: 60vw;
+    max-width: 280px;
+}
+
+.page-title {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 2rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 0.75rem 0 0;
+}
+
+.back-link {
+    margin-top: 0;
+}
+
+.back-link a {
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.gallery {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
+}
+
+.gallery a {
+    display: block;
+    border-radius: 4px;
+    overflow: hidden;
+    background: var(--brand);
+}
+
+.gallery img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+/* "See more" link under the home page service photos */
+.more-work {
+    margin-top: 1.25rem;
+}
+
+.more-work a {
+    display: inline-block;
+    padding: 0.6rem 1.2rem;
+    border: 2px solid var(--accent);
+    border-radius: 4px;
+    color: var(--accent-dark);
+    text-decoration: none;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Full-screen viewer */
+.lightbox {
+    width: 100vw;
+    height: 100vh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: rgba(11, 11, 14, 0.96);
+    color: #fff;
+}
+
+.lightbox[open] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lightbox::backdrop {
+    background: rgba(11, 11, 14, 0.96);
+}
+
+body.lb-open {
+    overflow: hidden;
+}
+
+.lb-figure {
+    margin: 0;
+    flex: 1;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3.5rem 0.5rem 1rem;
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+.lb-img {
+    max-width: 100%;
+    max-height: calc(100% - 3rem);
+    object-fit: contain;
+    border-radius: 4px;
+}
+
+.lb-caption {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    align-items: baseline;
+    flex-wrap: wrap;
+    margin-top: 0.75rem;
+    text-align: center;
+    font-size: 0.95rem;
+}
+
+.lb-count {
+    color: #8A8AA3;
+    font-size: 0.85rem;
+}
+
+.lb-btn {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    border: 0;
+    cursor: pointer;
+    font-size: 2.25rem;
+    line-height: 1;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    flex: 0 0 auto;
+}
+
+.lb-prev { margin-left: 0.5rem; }
+.lb-next { margin-right: 0.5rem; }
+
+.lb-close {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    font-size: 2rem;
+}
+
+/* On phones, overlay the arrows on the photo so it gets the full width */
+@media (max-width: 767px) {
+    .lb-prev,
+    .lb-next {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 1;
+        background: rgba(0, 0, 0, 0.45);
+    }
+
+    .lb-prev { left: 0.25rem; margin: 0; }
+    .lb-next { right: 0.25rem; margin: 0; }
+
+    .lb-figure { padding-left: 0; padding-right: 0; }
+}
+
 /* Sticky call / text bar (phones only) */
 .mobile-bar {
     position: fixed;
@@ -362,6 +552,16 @@ footer .copyright {
         max-width: 420px;
     }
 
+    .services .service-image-single {
+        flex: 0 0 42%;
+        margin-top: 0;
+    }
+
+    .services .service-image-single img {
+        width: 100%;
+        max-width: 420px;
+    }
+
     .why {
         flex-direction: row;
         gap: 2rem;
@@ -378,6 +578,15 @@ footer .copyright {
 
     .contact-buttons {
         grid-template-columns: 1fr 1fr 1fr;
+    }
+
+    .gallery {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.75rem;
+    }
+
+    .page-title {
+        font-size: 2.5rem;
     }
 
     .mobile-bar {
@@ -405,6 +614,20 @@ footer .copyright {
 
     .social-links a:hover img {
         transform: scale(1.08);
+    }
+
+    .gallery a:hover img {
+        transform: scale(1.04);
+        opacity: 0.9;
+    }
+
+    .more-work a:hover {
+        background: var(--accent);
+        color: #fff;
+    }
+
+    .lb-btn:hover {
+        background: rgba(255, 255, 255, 0.25);
     }
 
     .social-links img {
