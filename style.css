@@ -163,6 +163,40 @@ h2::after {
     color: #fff;
 }
 
+.btn-text {
+    background: var(--border-subtle);
+    color: #fff;
+}
+
+/* Small supporting lines (processes, travel, payment) */
+.note {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+/* About */
+.about blockquote {
+    margin: 1.5rem 0 0;
+    padding: 1rem 1.25rem;
+    border-left: 4px solid var(--accent);
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 0 6px 6px 0;
+}
+
+.about blockquote p {
+    margin: 0;
+    font-size: 1.1rem;
+    font-style: italic;
+}
+
+.about cite {
+    display: block;
+    margin-top: 0.5rem;
+    font-style: normal;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
 .contact-buttons {
     display: grid;
     gap: 0.75rem;
@@ -264,19 +298,24 @@ footer .copyright {
     color: #8A8AA3;
 }
 
-/* Sticky call bar (phones only) */
-.mobile-call {
+/* Sticky call / text bar (phones only) */
+.mobile-bar {
     position: fixed;
     left: 0;
     right: 0;
     bottom: 0;
     z-index: 100;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.25);
+}
+
+.mobile-bar a {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
     padding: 0.9rem 1rem calc(0.9rem + env(safe-area-inset-bottom));
-    background: var(--accent);
     color: #fff;
     text-decoration: none;
     font-family: var(--font-heading);
@@ -284,8 +323,10 @@ footer .copyright {
     font-size: 1.1rem;
     letter-spacing: 1px;
     text-transform: uppercase;
-    box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.25);
 }
+
+.mobile-call { background: var(--accent); }
+.mobile-text { background: var(--brand); }
 
 /* Desktop */
 @media (min-width: 768px) {
@@ -336,11 +377,10 @@ footer .copyright {
     .why-image   { order: 1; }
 
     .contact-buttons {
-        grid-template-columns: 1fr 1fr;
-        max-width: 640px;
+        grid-template-columns: 1fr 1fr 1fr;
     }
 
-    .mobile-call {
+    .mobile-bar {
         display: none;
     }
 
@@ -357,7 +397,8 @@ footer .copyright {
         transform: translateY(-2px);
     }
 
-    .btn-secondary:hover {
+    .btn-secondary:hover,
+    .btn-text:hover {
         background: #000;
         transform: translateY(-2px);
     }
